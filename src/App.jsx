@@ -1,27 +1,28 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-
-import axios from 'axios';
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-
-import DefaultLayout from './layout/DefaultLayout';
-import Homepage from './pages/Homepage';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import Layout from './layout/Layout';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import WishlistDetail from './pages/WishlistDetail';
+import NotFound from './pages/NotFound';
 
 function App() {
-
   return (
-    <>
-      <Router>
+    <AuthProvider>
+      <BrowserRouter>
         <Routes>
-          <Route path='/' element={<DefaultLayout />}>
-            <Route index element={<Homepage />} />
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="login" element={<Login />} />
+            <Route path="register" element={<Register />} />
+            <Route path="wishlists/:id" element={<WishlistDetail />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
-      </Router>
-    </>
-  )
+      </BrowserRouter>
+    </AuthProvider>
+  );
 }
 
-export default App
+export default App;
